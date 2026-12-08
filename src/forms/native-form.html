@@ -1,0 +1,835 @@
+<style>
+.bl-form {
+  --bl-font: inherit;
+  --bl-text: #1f2328;
+  --bl-muted: #57606a;
+  --bl-bg: transparent;
+  --bl-input-bg: #ffffff;
+  --bl-border: #c9ced6;
+  --bl-focus: #1f6feb;
+  --bl-error: #b42318;
+  --bl-radius: 4px;
+  --bl-gap: 14px;
+  --bl-btn-bg: #1f2328;
+  --bl-btn-text: #ffffff;
+  --bl-btn-radius: 4px;
+  --bl-btn-transform: none;
+  font-family: var(--bl-font);
+  color: var(--bl-text);
+  background: var(--bl-bg);
+  display: grid;
+  gap: var(--bl-gap);
+  max-width: 100%;
+}
+.bl-form *,
+.bl-form *::before,
+.bl-form *::after {
+  box-sizing: border-box;
+}
+.bl-form .bl-row {
+  display: grid;
+  gap: var(--bl-gap);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.bl-form .bl-field {
+  display: grid;
+  gap: 4px;
+}
+.bl-form label {
+  font-size: 0.95em;
+  font-weight: 600;
+}
+.bl-form .bl-req {
+  color: var(--bl-error);
+}
+.bl-form input[type=text],
+.bl-form input[type=email],
+.bl-form input[type=tel],
+.bl-form select,
+.bl-form textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--bl-input-bg);
+  border: 1px solid var(--bl-border);
+  border-radius: var(--bl-radius);
+  padding: 10px 12px;
+  min-height: 44px;
+}
+.bl-form textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+.bl-form input:focus-visible,
+.bl-form select:focus-visible,
+.bl-form textarea:focus-visible,
+.bl-form button:focus-visible {
+  outline: 2px solid var(--bl-focus);
+  outline-offset: 2px;
+}
+.bl-form .bl-field--check {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: 8px;
+}
+.bl-form .bl-field--check input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+}
+.bl-form .bl-field--check label {
+  font-weight: 400;
+  font-size: 0.85em;
+  color: var(--bl-muted);
+  line-height: 1.4;
+}
+.bl-form .bl-field--check .bl-err {
+  grid-column: 1 / -1;
+}
+.bl-form .bl-field--marketing {
+  align-items: center;
+}
+.bl-form .bl-field--marketing label {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  cursor: pointer;
+}
+.bl-form .bl-err {
+  color: var(--bl-error);
+  font-size: 0.85em;
+  min-height: 0;
+}
+.bl-form .bl-err:empty {
+  display: none;
+}
+.bl-form .has-error input,
+.bl-form .has-error select,
+.bl-form .has-error textarea {
+  border-color: var(--bl-error);
+}
+.bl-form .bl-form__alert {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--bl-error);
+  border-radius: var(--bl-radius);
+  color: var(--bl-error);
+}
+.bl-form .bl-form__alert[hidden] {
+  display: none;
+}
+.bl-form .bl-note,
+.bl-form .bl-small {
+  margin: 0;
+  font-size: 0.85em;
+  color: var(--bl-muted);
+}
+.bl-form button[type=submit] {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: 0;
+  min-height: 44px;
+  padding: 12px 20px;
+  background: var(--bl-btn-bg);
+  color: var(--bl-btn-text);
+  border-radius: var(--bl-btn-radius);
+  text-transform: var(--bl-btn-transform);
+}
+.bl-form button[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+.bl-form .bl-hp {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+</style>
+<form class="bl-form" id="bl-form-landing-compositedeckingmiamifl" data-bl-form data-form-type="Landing" data-brand="Brazilian Lumber"
+      data-handler="brl" data-thank-you="https://compositedeckingmiamifl.com/thank-you/" action="https://bl-forms-relay.brazilian-lumber.workers.dev/submit/brl" method="post" novalidate>
+  <p class="bl-form__alert" role="alert" hidden>We could not send your request. Please try again, or call us.</p>
+  <input type="hidden" name="country" value="United States">
+  <input type="hidden" name="comments" value="">
+  <input type="hidden" name="form_type" value="Landing">
+  <input type="hidden" name="branch" value="Miami">
+  <input type="hidden" name="sms_consent" value="false">
+  <div class="bl-hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="bl-field">
+    <label for="landing-compositedeckingmiamifl-first_name">First Name <span class="bl-req" aria-hidden="true">*</span></label>
+    <input id="landing-compositedeckingmiamifl-first_name" name="first_name" data-bl-field data-kind="text" data-err-required="Please fill in this field." aria-describedby="landing-compositedeckingmiamifl-first_name-err" required type="text" autocomplete="given-name" maxlength="120">
+    <span class="bl-err" id="landing-compositedeckingmiamifl-first_name-err" aria-live="polite"></span>
+  </div>
+  <div class="bl-field">
+    <label for="landing-compositedeckingmiamifl-last_name">Last Name <span class="bl-req" aria-hidden="true">*</span></label>
+    <input id="landing-compositedeckingmiamifl-last_name" name="last_name" data-bl-field data-kind="text" data-err-required="Please fill in this field." aria-describedby="landing-compositedeckingmiamifl-last_name-err" required type="text" autocomplete="family-name" maxlength="120">
+    <span class="bl-err" id="landing-compositedeckingmiamifl-last_name-err" aria-live="polite"></span>
+  </div>
+  <div class="bl-field">
+    <label for="landing-compositedeckingmiamifl-email">Email <span class="bl-req" aria-hidden="true">*</span></label>
+    <input id="landing-compositedeckingmiamifl-email" name="email" data-bl-field data-kind="email" data-err-required="Please enter your email." data-err-format="Enter a valid email." aria-describedby="landing-compositedeckingmiamifl-email-err" required type="email" autocomplete="email" maxlength="120">
+    <span class="bl-err" id="landing-compositedeckingmiamifl-email-err" aria-live="polite"></span>
+  </div>
+  <div class="bl-field">
+    <label for="landing-compositedeckingmiamifl-phone">Phone</label>
+    <input id="landing-compositedeckingmiamifl-phone" name="phone" data-bl-field data-kind="tel" data-err-required="Please enter your phone number." data-err-format="Enter a valid 10-digit phone number." aria-describedby="landing-compositedeckingmiamifl-phone-err" type="tel" autocomplete="tel" inputmode="tel">
+    <span class="bl-err" id="landing-compositedeckingmiamifl-phone-err" aria-live="polite"></span>
+  </div>
+  <div class="bl-field">
+    <label for="landing-compositedeckingmiamifl-message">Message</label>
+    <textarea id="landing-compositedeckingmiamifl-message" name="message" data-bl-field data-kind="textarea" data-err-required="Please fill in this field." aria-describedby="landing-compositedeckingmiamifl-message-err" maxlength="4000" rows="4"></textarea>
+    <span class="bl-err" id="landing-compositedeckingmiamifl-message-err" aria-live="polite"></span>
+  </div>
+  <div class="bl-field bl-field--check">
+    <input type="checkbox" id="landing-compositedeckingmiamifl-consent_request" name="consent_request" value="true" data-bl-field data-kind="checkbox" data-err-required="Please check this box to continue." aria-describedby="landing-compositedeckingmiamifl-consent_request-err" required>
+    <label for="landing-compositedeckingmiamifl-consent_request">I agree that Brazilian Lumber may use the details I entered to answer this request, including by email or phone, and keep a record of it as described in the Privacy Policy. <span class="bl-req" aria-hidden="true">*</span></label>
+    <span class="bl-err" id="landing-compositedeckingmiamifl-consent_request-err" aria-live="polite"></span>
+  </div>
+  <div class="bl-field bl-field--check">
+    <input type="checkbox" id="landing-compositedeckingmiamifl-sms_consent" name="sms_consent_box" value="true" data-bl-field data-kind="checkbox">
+    <label for="landing-compositedeckingmiamifl-sms_consent">I agree that Brazilian Lumber may call or text me about my request at the number I entered, including with automated technology. Consent is not a condition of purchase. Message and data rates may apply. Reply STOP to opt out.</label>
+  </div>
+  <div class="bl-field bl-field--check bl-field--marketing">
+    <input type="checkbox" id="landing-compositedeckingmiamifl-marketing_consent" name="marketing_consent" value="true" data-bl-field data-kind="checkbox">
+    <label for="landing-compositedeckingmiamifl-marketing_consent">Send me offers and news from Brazilian Lumber</label>
+  </div>
+  <div class="cf-turnstile" data-sitekey="0x4AAAAAAGRcWbsYhxPSX3JR" data-action="brl" data-appearance="interaction-only"></div>
+  <button type="submit">Contact</button>
+  <p class="bl-small">We use your details to answer your request and, only if you agree, to send you news. Your request is stored in our CRM and handled by Brazilian Lumber. We do not sell your personal information or pass your request to dealers or contractors. See our Privacy Policy.</p>
+</form>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer nitro-exclude></script>
+<script nitro-exclude>
+(function(root) {
+  "use strict";
+  var CLICK_UTM = [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_term",
+    "utm_content",
+    "gclid",
+    "gbraid",
+    "wbraid",
+    "fbclid"
+  ];
+  var ATTR_FIELDS = CLICK_UTM.concat([
+    "landing_page",
+    "first_utm_source",
+    "first_utm_medium",
+    "first_utm_campaign",
+    "first_landing_page",
+    "referrer",
+    "fbc",
+    "fbp",
+    "ga_client_id"
+  ]);
+  var LAST_STORE = "bl_form_attr";
+  var FIRST_STORE = "bl_form_first";
+  function readAttribution(search, stored) {
+    var p = new URLSearchParams(search || "");
+    var fresh = CLICK_UTM.some(function(k) {
+      return !!p.get(k);
+    });
+    if (!fresh) return { attr: stored || {}, fresh: false };
+    var a = {};
+    CLICK_UTM.forEach(function(k) {
+      var v = p.get(k);
+      if (v) a[k] = v.trim().slice(0, 255);
+    });
+    return { attr: a, fresh: true };
+  }
+  function referrerHost(referrer, host) {
+    try {
+      var r2 = referrer ? new URL(referrer).hostname.replace(/^www\./, "") : "";
+      return r2 === String(host || "").replace(/^www\./, "") ? "" : r2;
+    } catch (e) {
+      return "";
+    }
+  }
+  function cookieValue(cookies, name) {
+    var m = new RegExp("(?:^|;\\s*)" + name.replace(/[.$?*|{}()[\]\\/+^]/g, "\\$&") + "=([^;]*)").exec(cookies || "");
+    if (!m) return "";
+    try {
+      return decodeURIComponent(m[1]);
+    } catch (e) {
+      return m[1];
+    }
+  }
+  function gaClientId(cookies) {
+    var v = cookieValue(cookies, "_ga");
+    return v ? v.split(".").slice(-2).join(".") : "";
+  }
+  function visitorCookies(cookies) {
+    var out = [], re = /(?:^|;\s*)(visitor_id\d{1,12}(?:-hash)?=[A-Za-z0-9_-]{1,128})(?=;|$)/g, m;
+    while ((m = re.exec(cookies || "")) && out.length < 2) out.push(m[1]);
+    return out.join("; ");
+  }
+  function consentFilter(values, marketingAllowed2) {
+    if (marketingAllowed2) return values;
+    var out = {};
+    for (var k in values) out[k] = k === "landing_page" ? values[k] : "";
+    return out;
+  }
+  function splitName(full) {
+    var s = String(full || "").replace(/\s+/g, " ").trim();
+    var i = s.indexOf(" ");
+    return i < 0 ? { first: s, last: "" } : { first: s.slice(0, i), last: s.slice(i + 1) };
+  }
+  function composeComments(parts, message) {
+    var lines = [];
+    (parts || []).forEach(function(p) {
+      var v = String(p[1] || "").trim();
+      if (v) lines.push(p[0] + ": " + v);
+    });
+    var msg = String(message || "").trim();
+    if (msg) {
+      if (lines.length) lines.push("");
+      lines.push(msg);
+    }
+    return lines.join("\n").slice(0, 4e3);
+  }
+  function wholeNumber(text) {
+    var m = /\d[\d,]*(?:\.\d+)?/.exec(String(text || ""));
+    if (!m) return "";
+    var n = Math.round(parseFloat(m[0].replace(/,/g, "")));
+    return n > 0 && n < 1e9 ? String(n) : "";
+  }
+  var ZIP_EXCEPTIONS = { "005": "NY", "055": "MA", "201": "VA", "569": "DC", "733": "TX", "885": "TX" };
+  var ZIP_RANGES = [
+    [10, 27, "MA"],
+    [28, 29, "RI"],
+    [30, 38, "NH"],
+    [39, 49, "ME"],
+    [50, 59, "VT"],
+    [60, 69, "CT"],
+    [70, 89, "NJ"],
+    [100, 149, "NY"],
+    [150, 196, "PA"],
+    [197, 199, "DE"],
+    [200, 205, "DC"],
+    [206, 219, "MD"],
+    [220, 246, "VA"],
+    [247, 268, "WV"],
+    [270, 289, "NC"],
+    [290, 299, "SC"],
+    [300, 319, "GA"],
+    [320, 339, "FL"],
+    [341, 349, "FL"],
+    [350, 369, "AL"],
+    [370, 385, "TN"],
+    [386, 397, "MS"],
+    [398, 399, "GA"],
+    [400, 427, "KY"],
+    [430, 459, "OH"],
+    [460, 479, "IN"],
+    [480, 499, "MI"],
+    [500, 528, "IA"],
+    [530, 549, "WI"],
+    [550, 567, "MN"],
+    [570, 577, "SD"],
+    [580, 588, "ND"],
+    [590, 599, "MT"],
+    [600, 629, "IL"],
+    [630, 658, "MO"],
+    [660, 679, "KS"],
+    [680, 693, "NE"],
+    [700, 714, "LA"],
+    [716, 729, "AR"],
+    [730, 749, "OK"],
+    [750, 799, "TX"],
+    [800, 816, "CO"],
+    [820, 831, "WY"],
+    [832, 838, "ID"],
+    [840, 847, "UT"],
+    [850, 865, "AZ"],
+    [870, 884, "NM"],
+    [889, 898, "NV"],
+    [900, 961, "CA"],
+    [967, 968, "HI"],
+    [970, 979, "OR"],
+    [980, 994, "WA"],
+    [995, 999, "AK"]
+  ];
+  function stateFromZip(zip) {
+    var m = /^\s*(\d{3})\d{2}(?:-\d{4})?\s*$/.exec(String(zip || ""));
+    if (!m) return "";
+    if (ZIP_EXCEPTIONS[m[1]]) return ZIP_EXCEPTIONS[m[1]];
+    var n = parseInt(m[1], 10);
+    for (var i = 0; i < ZIP_RANGES.length; i++) if (n >= ZIP_RANGES[i][0] && n <= ZIP_RANGES[i][1]) return ZIP_RANGES[i][2];
+    return "";
+  }
+  var STATE_NAMES = {
+    AL: "Alabama",
+    AK: "Alaska",
+    AZ: "Arizona",
+    AR: "Arkansas",
+    CA: "California",
+    CO: "Colorado",
+    CT: "Connecticut",
+    DE: "Delaware",
+    DC: "District of Columbia",
+    FL: "Florida",
+    GA: "Georgia",
+    HI: "Hawaii",
+    ID: "Idaho",
+    IL: "Illinois",
+    IN: "Indiana",
+    IA: "Iowa",
+    KS: "Kansas",
+    KY: "Kentucky",
+    LA: "Louisiana",
+    ME: "Maine",
+    MD: "Maryland",
+    MA: "Massachusetts",
+    MI: "Michigan",
+    MN: "Minnesota",
+    MS: "Mississippi",
+    MO: "Missouri",
+    MT: "Montana",
+    NE: "Nebraska",
+    NV: "Nevada",
+    NH: "New Hampshire",
+    NJ: "New Jersey",
+    NM: "New Mexico",
+    NY: "New York",
+    NC: "North Carolina",
+    ND: "North Dakota",
+    OH: "Ohio",
+    OK: "Oklahoma",
+    OR: "Oregon",
+    PA: "Pennsylvania",
+    RI: "Rhode Island",
+    SC: "South Carolina",
+    SD: "South Dakota",
+    TN: "Tennessee",
+    TX: "Texas",
+    UT: "Utah",
+    VT: "Vermont",
+    VA: "Virginia",
+    WA: "Washington",
+    WV: "West Virginia",
+    WI: "Wisconsin",
+    WY: "Wyoming"
+  };
+  function resolveState(fromZip, zip) {
+    var code = fromZip ? stateFromZip(zip) : "";
+    return code ? STATE_NAMES[code] || "" : "";
+  }
+  var VALID = {
+    email: function(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    },
+    tel: function(v) {
+      return v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "").length === 10;
+    },
+    zip: function(v) {
+      return /^\d{5}(-\d{4})?$/.test(v);
+    }
+  };
+  function fieldError(kind, value, required, checked) {
+    if (kind === "checkbox") return required && !checked ? "required" : "";
+    var v = String(value || "").trim();
+    if (!v) return required ? "required" : "";
+    return VALID[kind] && !VALID[kind](v) ? "format" : "";
+  }
+  function formatPhone(raw) {
+    var d = String(raw || "").replace(/\D/g, "").replace(/^1/, "").slice(0, 10);
+    if (d.length > 6) return "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6);
+    if (d.length > 3) return "(" + d.slice(0, 3) + ") " + d.slice(3);
+    return d;
+  }
+  var FALLBACK = {
+    "brazilianlumber.com": { phone: "(754) 778-5759", email: "sales@brazilianlumber.com" },
+    "brazilianlumbernewyork.com": { phone: "(732) 708-6256", email: "sales@brazilianlumber.com" },
+    "brazilianlumberlosangeles.com": { phone: "(323) 289-2647", email: "calisales@brazilianlumber.com" }
+  };
+  function fallbackContact(host) {
+    return FALLBACK[String(host || "").toLowerCase().replace(/^www\./, "")] || null;
+  }
+  function noTokenParts(contact) {
+    var head = "We couldn't send your request from this browser. ";
+    if (!contact) return [head + "Please try again in a few minutes, or from another browser."];
+    return [head + "Please call us at ", { tel: contact.phone }, " or email ", { mail: contact.email }, "."];
+  }
+  var api = {
+    readAttribution,
+    referrerHost,
+    cookieValue,
+    gaClientId,
+    visitorCookies,
+    splitName,
+    composeComments,
+    wholeNumber,
+    consentFilter,
+    stateFromZip,
+    resolveState,
+    fieldError,
+    formatPhone,
+    fallbackContact,
+    noTokenParts,
+    ATTR_FIELDS
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (typeof document === "undefined") return;
+  var showParts = function(box, parts) {
+    box.textContent = "";
+    parts.forEach(function(part) {
+      if (typeof part === "string") {
+        box.appendChild(document.createTextNode(part));
+        return;
+      }
+      var a = document.createElement("a");
+      a.href = part.tel ? "tel:" + part.tel.replace(/\D/g, "") : "mailto:" + part.mail;
+      a.textContent = part.tel || part.mail;
+      box.appendChild(a);
+    });
+  };
+  var beacon = function(form, step) {
+    try {
+      var action = form.getAttribute("action") || "";
+      if (!/^https:\/\//.test(action)) return;
+      var url = new URL(action).origin + "/signal";
+      var body = JSON.stringify({ s: step, p: location.pathname, f: form.id || "" });
+      if (root.fetch) {
+        root.fetch(url, {
+          method: "POST",
+          body,
+          keepalive: true,
+          mode: "no-cors",
+          credentials: "omit",
+          headers: { "content-type": "text/plain" }
+        }).catch(function() {
+        });
+      } else if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob([body], { type: "text/plain" }));
+      }
+    } catch (err) {
+    }
+  };
+  if (root.BLForm) {
+    if (!root.BLForm.noTokenParts) {
+      var OLD_NOTICE = "Please wait a moment and try again.";
+      var upgrade = function() {
+        Array.prototype.slice.call(document.querySelectorAll("form[data-bl-form] .bl-form__alert")).forEach(function(box) {
+          if (box.getAttribute("data-bl-upgraded")) return;
+          box.setAttribute("data-bl-upgraded", "1");
+          var owner = box.closest("form");
+          if (owner) beacon(owner, "view");
+          new MutationObserver(function() {
+            if (box.textContent !== OLD_NOTICE) return;
+            showParts(box, noTokenParts(fallbackContact(location.hostname)));
+            if (owner) beacon(owner, "no_token");
+          }).observe(box, { childList: true, characterData: true, subtree: true });
+        });
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", upgrade);
+      else upgrade();
+      document.addEventListener("submit", function(e) {
+        var form = e.target;
+        if (!form || !form.matches || !form.matches("form[data-bl-form]")) return;
+        if (form.getAttribute("data-bl-held")) {
+          form.removeAttribute("data-bl-held");
+          return;
+        }
+        var filled = Array.prototype.every.call(form.querySelectorAll("[data-bl-field][required]"), function(el) {
+          return el.type === "checkbox" ? el.checked : !!String(el.value || "").trim();
+        });
+        if (filled) beacon(form, "attempt");
+        if (form.querySelector('[name="cf-turnstile-response"]')) return;
+        if (form.getAttribute("action") === "#") return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        beacon(form, "held");
+        var btn = form.querySelector('button[type="submit"]');
+        var label = btn ? btn.innerHTML : "";
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Sending\u2026";
+        }
+        var waited = 0;
+        var timer = setInterval(function() {
+          waited += 250;
+          var t = form.querySelector('[name="cf-turnstile-response"]');
+          if (!(t && t.value) && waited < 8e3) return;
+          clearInterval(timer);
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = label;
+          }
+          form.setAttribute("data-bl-held", "1");
+          if (form.requestSubmit) form.requestSubmit();
+          else if (form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }))) HTMLFormElement.prototype.submit.call(form);
+        }, 250);
+      }, true);
+    }
+    return;
+  }
+  root.BLForm = api;
+  var store = {
+    get: function(k) {
+      try {
+        return sessionStorage.getItem(k);
+      } catch (e) {
+        return null;
+      }
+    },
+    set: function(k, v) {
+      try {
+        sessionStorage.setItem(k, v);
+      } catch (e) {
+      }
+    }
+  };
+  var readJson = function(k) {
+    try {
+      return JSON.parse(store.get(k) || "null");
+    } catch (e) {
+      return null;
+    }
+  };
+  var $$ = function(s, c) {
+    return Array.prototype.slice.call(c.querySelectorAll(s));
+  };
+  var setHidden = function(form, name, value) {
+    var el = form.querySelector('input[type="hidden"][name="' + name + '"]');
+    if (!el) {
+      el = document.createElement("input");
+      el.type = "hidden";
+      el.name = name;
+      form.appendChild(el);
+    }
+    el.value = value == null ? "" : String(value).slice(0, 255);
+  };
+  var last = readJson(LAST_STORE);
+  var r = readAttribution(location.search, last);
+  if (r.fresh) store.set(LAST_STORE, JSON.stringify(r.attr));
+  var first = readJson(FIRST_STORE);
+  if (!first) {
+    first = {
+      utm_source: r.attr.utm_source || "",
+      utm_medium: r.attr.utm_medium || "",
+      utm_campaign: r.attr.utm_campaign || "",
+      landing_page: location.origin + location.pathname,
+      referrer: referrerHost(document.referrer, location.hostname)
+    };
+    store.set(FIRST_STORE, JSON.stringify(first));
+  }
+  function sessionValues() {
+    var c = document.cookie || "", v = {};
+    CLICK_UTM.forEach(function(k) {
+      v[k] = r.attr[k] || "";
+    });
+    v.landing_page = first.landing_page;
+    v.first_utm_source = first.utm_source;
+    v.first_utm_medium = first.utm_medium;
+    v.first_utm_campaign = first.utm_campaign;
+    v.first_landing_page = first.landing_page;
+    v.referrer = first.referrer;
+    v.fbp = cookieValue(c, "_fbp");
+    v.fbc = cookieValue(c, "_fbc");
+    v.ga_client_id = gaClientId(c);
+    return v;
+  }
+  function marketingAllowed() {
+    var c = root.BLConsent;
+    if (!c || typeof c.marketing !== "function") return true;
+    try {
+      return !!c.marketing();
+    } catch (e) {
+      return false;
+    }
+  }
+  function attributionValues() {
+    return consentFilter(attributionValuesRaw(), marketingAllowed());
+  }
+  function attributionValuesRaw() {
+    var v = sessionValues();
+    var ba = root.BLAttribution && typeof root.BLAttribution.values === "function" ? root.BLAttribution : null;
+    if (!ba) return v;
+    var other = {};
+    try {
+      other = ba.values() || {};
+    } catch (e) {
+      return v;
+    }
+    ATTR_FIELDS.forEach(function(k) {
+      v[k] = other[k] || "";
+    });
+    return v;
+  }
+  function init(form) {
+    beacon(form, "view");
+    var fill = function() {
+      var v = attributionValues();
+      ATTR_FIELDS.forEach(function(k) {
+        setHidden(form, k, v[k]);
+      });
+    };
+    fill();
+    var alertBox = form.querySelector(".bl-form__alert");
+    var failed = new URLSearchParams(location.search).get("bl_form_error");
+    if (alertBox && failed && failed === form.getAttribute("data-handler")) {
+      alertBox.hidden = false;
+      form.scrollIntoView({ block: "start" });
+    }
+    var phone = form.querySelector('input[type="tel"]');
+    if (phone) phone.addEventListener("input", function() {
+      phone.value = formatPhone(phone.value);
+    });
+    var check = function(el) {
+      var kind = el.getAttribute("data-kind") || el.type;
+      var err = fieldError(kind, el.value, el.required, el.checked);
+      var box = el.closest(".bl-field");
+      if (box) box.classList.toggle("has-error", !!err);
+      el.setAttribute("aria-invalid", err ? "true" : "false");
+      var msg = box && box.querySelector(".bl-err");
+      if (msg) msg.textContent = err ? el.getAttribute(err === "format" ? "data-err-format" : "data-err-required") || "" : "";
+      return !err;
+    };
+    var fields = $$("[data-bl-field]", form);
+    fields.forEach(function(el) {
+      el.addEventListener("blur", function() {
+        if (el.value) check(el);
+      });
+      el.addEventListener(el.type === "checkbox" ? "change" : "input", function() {
+        var box = el.closest(".bl-field");
+        if (box && box.classList.contains("has-error")) check(el);
+      });
+    });
+    var submitting = false;
+    var btn = form.querySelector('button[type="submit"]');
+    var label = btn ? btn.innerHTML : "";
+    form.addEventListener("submit", function(e) {
+      if (submitting) {
+        e.preventDefault();
+        return;
+      }
+      var bad = null;
+      fields.forEach(function(el) {
+        if (!check(el) && !bad) bad = el;
+      });
+      if (bad) {
+        e.preventDefault();
+        bad.focus();
+        return;
+      }
+      var hp = form.querySelector('input[name="website"]');
+      if (hp && hp.value) {
+        e.preventDefault();
+        return;
+      }
+      fill();
+      setHidden(form, "visitor_ref", marketingAllowed() ? visitorCookies(document.cookie) : "");
+      var full = form.querySelector('[name="full_name"]');
+      if (full) {
+        var n = splitName(full.value);
+        setHidden(form, "first_name", n.first.slice(0, 40));
+        setHidden(form, "last_name", n.last.slice(0, 80));
+      }
+      var parts = $$("[data-into-comments]", form).map(function(el) {
+        return [el.getAttribute("data-into-comments"), el.value];
+      });
+      var message = form.querySelector('[name="message"]');
+      var comments = form.querySelector('input[type="hidden"][name="comments"]');
+      if (comments) comments.value = composeComments(parts, message ? message.value : "");
+      $$("[data-number-to]", form).forEach(function(el) {
+        setHidden(form, el.getAttribute("data-number-to"), wholeNumber(el.value));
+      });
+      var zipField = form.querySelector('[name="zip"]');
+      var branchField = form.querySelector('input[type="hidden"][name="branch"]');
+      if (branchField) branchField.disabled = !!(zipField && zipField.value.trim());
+      var stateName = zipField ? resolveState(form.hasAttribute("data-state-from-zip"), zipField.value) : "";
+      if (stateName) setHidden(form, "state", stateName);
+      else {
+        var oldState = form.querySelector('input[type="hidden"][name="state"]');
+        if (oldState) oldState.value = "";
+      }
+      var smsBox = form.querySelector('input[type="checkbox"][name="sms_consent_box"]');
+      setHidden(form, "sms_consent", smsBox && smsBox.checked ? "true" : "false");
+      var page = new URL(location.href);
+      page.searchParams.delete("bl_form_error");
+      page.hash = "";
+      setHidden(form, "form_page", page.toString().slice(0, 1e3));
+      var fn = form.querySelector('[name="first_name"]');
+      store.set("bl_first_name", fn ? fn.value.trim().slice(0, 30) : "");
+      store.set("bl_lead", JSON.stringify({
+        form_type: form.getAttribute("data-form-type") || "",
+        brand: form.getAttribute("data-brand") || ""
+      }));
+      var busy = function() {
+        submitting = true;
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Sending\u2026";
+        }
+      };
+      var idle = function() {
+        submitting = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = label;
+        }
+      };
+      if (form.getAttribute("action") === "#") {
+        e.preventDefault();
+        busy();
+        setTimeout(function() {
+          location.href = form.getAttribute("data-thank-you") || "thank-you/";
+        }, 600);
+        return;
+      }
+      beacon(form, "attempt");
+      var tokenValue = function() {
+        var t = form.querySelector('[name="cf-turnstile-response"]');
+        return t ? t.value : "";
+      };
+      if (tokenValue()) {
+        busy();
+        return;
+      }
+      e.preventDefault();
+      busy();
+      var waited = 0;
+      var timer = setInterval(function() {
+        waited += 250;
+        if (tokenValue()) {
+          clearInterval(timer);
+          HTMLFormElement.prototype.submit.call(form);
+          return;
+        }
+        if (waited >= 8e3) {
+          clearInterval(timer);
+          idle();
+          if (alertBox) {
+            showParts(alertBox, noTokenParts(fallbackContact(location.hostname)));
+            alertBox.hidden = false;
+          }
+          beacon(form, "no_token");
+          if (root.turnstile) {
+            try {
+              root.turnstile.reset(form.querySelector(".cf-turnstile"));
+            } catch (err) {
+            }
+          }
+        }
+      }, 250);
+    });
+    root.addEventListener("pageshow", function(ev) {
+      if (ev.persisted) {
+        submitting = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = label;
+        }
+      }
+    });
+  }
+  var start = function() {
+    $$("form[data-bl-form]", document).forEach(init);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})(typeof window !== "undefined" ? window : this);
+</script>

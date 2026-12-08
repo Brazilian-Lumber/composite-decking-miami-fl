@@ -1,3 +1,6 @@
+---
+import nativeForm from '../forms/native-form.html?raw';
+---
 <section id="contact" class="px-2 pb-8 sm:px-5 md:pb-16">
   <div
     class="mx-auto flex w-full max-w-350 flex-col-reverse gap-10 rounded-2xl bg-[#F7F7F7] px-2 py-5 sm:p-5 md:px-10 md:py-16 lg:flex-row"
@@ -27,25 +30,7 @@
         </h2>
       </div>
 
-      <iframe
-        src="https://link.flowsly.io/widget/form/raWSrUOIeTBujxXqO1Ra"
-        style="width:100%;height:100%;border:none;border-radius:3px"
-        id="inline-raWSrUOIeTBujxXqO1Ra"
-        data-layout="{'id':'INLINE'}"
-        data-trigger-type="alwaysShow"
-        data-trigger-value=""
-        data-activation-type="alwaysActivated"
-        data-activation-value=""
-        data-deactivation-type="neverDeactivate"
-        data-deactivation-value=""
-        data-form-name="compositedeckingmiamifl.com"
-        data-height="818"
-        data-layout-iframe-id="inline-raWSrUOIeTBujxXqO1Ra"
-        data-form-id="raWSrUOIeTBujxXqO1Ra"
-        title="compositedeckingmiamifl.com"
-      >
-      </iframe>
-      <script src="https://link.flowsly.io/js/form_embed.js"></script>
+      <Fragment set:html={nativeForm} />
     </div>
   </div>
 </section>

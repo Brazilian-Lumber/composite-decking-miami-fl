@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import thankYouScript from '../forms/thank-you.js?raw';
+---
+
+<Layout
+  title="Thank you | Composite Decking Miami FL"
+  description="We received your request."
+  noindex
+>
+  <main
+    class="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center gap-4 px-5 py-16 text-center"
+  >
+    <h1 class="text-3xl sm:text-5xl">
+      Thank you<span data-bl-first-name></span>!
+    </h1>
+    <p>We received your request. Our team will contact you soon.</p>
+    <a href="/" class="underline">Back to the home page</a>
+  </main>
+  <script is:inline set:html={thankYouScript} />
+</Layout>
