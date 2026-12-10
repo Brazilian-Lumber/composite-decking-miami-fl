@@ -453,7 +453,16 @@
     if (!contact) return [head + "Please try again in a few minutes, or from another browser."];
     return [head + "Please call us at ", { tel: contact.phone }, " or email ", { mail: contact.email }, "."];
   }
+  function reasonCode(kind, detail) {
+    var d = String(detail || "").replace(/[^A-Za-z0-9_]/g, "").slice(0, 30);
+    return d ? kind + "_" + d : kind;
+  }
+  function tokenReason(hasTurnstile, hasField) {
+    return !hasTurnstile ? "turnstile_not_loaded" : !hasField ? "turnstile_not_rendered" : "turnstile_no_response";
+  }
   var api = {
+    reasonCode,
+    tokenReason,
     readAttribution,
     referrerHost,
     cookieValue,
@@ -486,12 +495,14 @@
       box.appendChild(a);
     });
   };
-  var beacon = function(form, step) {
+  var beacon = function(form, step, reason) {
     try {
       var action = form.getAttribute("action") || "";
       if (!/^https:\/\//.test(action)) return;
       var url = new URL(action).origin + "/signal";
-      var body = JSON.stringify({ s: step, p: location.pathname, f: form.id || "" });
+      var data = { s: step, p: location.pathname, f: form.id || "" };
+      if (reason) data.r = reason;
+      var body = JSON.stringify(data);
       if (root.fetch) {
         root.fetch(url, {
           method: "POST",
@@ -507,6 +518,14 @@
       }
     } catch (err) {
     }
+  };
+  var reported = {}, reportedCount = 0;
+  var fail = function(form, reason) {
+    var key = (form.id || "") + "|" + reason;
+    if (reported[key] || reportedCount >= 12) return;
+    reported[key] = 1;
+    reportedCount += 1;
+    beacon(form, "fail", reason);
   };
   if (root.BLForm) {
     if (!root.BLForm.noTokenParts) {
@@ -659,8 +678,28 @@
     });
     return v;
   }
+  var widgets = 0;
+  function watchTurnstile(form) {
+    var box = form.querySelector(".cf-turnstile");
+    if (!box) return;
+    widgets += 1;
+    var n = widgets;
+    root["blTsError" + n] = function(code) {
+      fail(form, reasonCode("turnstile_error", code));
+    };
+    root["blTsExpired" + n] = function() {
+      fail(form, "turnstile_expired");
+    };
+    root["blTsTimeout" + n] = function() {
+      fail(form, "turnstile_timeout");
+    };
+    box.setAttribute("data-error-callback", "blTsError" + n);
+    box.setAttribute("data-expired-callback", "blTsExpired" + n);
+    box.setAttribute("data-timeout-callback", "blTsTimeout" + n);
+  }
   function init(form) {
     beacon(form, "view");
+    watchTurnstile(form);
     var fill = function() {
       var v = attributionValues();
       ATTR_FIELDS.forEach(function(k) {
@@ -673,6 +712,7 @@
     if (alertBox && failed && failed === form.getAttribute("data-handler")) {
       alertBox.hidden = false;
       form.scrollIntoView({ block: "start" });
+      fail(form, "relay_error");
     }
     var phone = form.querySelector('input[type="tel"]');
     if (phone) phone.addEventListener("input", function() {
@@ -712,6 +752,7 @@
       });
       if (bad) {
         e.preventDefault();
+        fail(form, reasonCode("invalid", bad.name));
         bad.focus();
         return;
       }
@@ -785,8 +826,18 @@
         var t = form.querySelector('[name="cf-turnstile-response"]');
         return t ? t.value : "";
       };
+      var watchNavigation = function() {
+        var left = false;
+        root.addEventListener("pagehide", function() {
+          left = true;
+        });
+        setTimeout(function() {
+          if (!left) fail(form, "net_no_navigation");
+        }, 2e4);
+      };
       if (tokenValue()) {
         busy();
+        watchNavigation();
         return;
       }
       e.preventDefault();
@@ -796,6 +847,7 @@
         waited += 250;
         if (tokenValue()) {
           clearInterval(timer);
+          watchNavigation();
           HTMLFormElement.prototype.submit.call(form);
           return;
         }
@@ -807,6 +859,7 @@
             alertBox.hidden = false;
           }
           beacon(form, "no_token");
+          fail(form, tokenReason(!!root.turnstile, !!form.querySelector('[name="cf-turnstile-response"]')));
           if (root.turnstile) {
             try {
               root.turnstile.reset(form.querySelector(".cf-turnstile"));
@@ -826,6 +879,11 @@
       }
     });
   }
+  root.addEventListener("error", function(ev) {
+    if (!/bl-form/.test(String(ev.filename || ""))) return;
+    var form = document.querySelector("form[data-bl-form]");
+    if (form) fail(form, reasonCode("js", ev.error && ev.error.name || "Error"));
+  });
   var start = function() {
     $$("form[data-bl-form]", document).forEach(init);
   };
